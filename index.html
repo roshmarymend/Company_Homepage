@@ -1,120 +1,153 @@
-```html
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
 
-    <title>NovaTech Solutions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FCE4EC;
+            text-align: center;
+            padding: 30px;
+        }
 
-    <link rel="stylesheet" href="style.css">
+        .container {
+            background-color: #FFFFFF;
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px #D8BFD8;
+        }
+
+        h1 {
+            color: #9575CD;
+        }
+
+        input {
+            padding: 10px;
+            width: 60%;
+            border: 1px solid #D1C4E9;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #B39DDB;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            background-color: #F3E5F5;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        li span {
+            flex: 1;
+            overflow-wrap: anywhere;
+            cursor: pointer;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .delete {
+            background-color: #EF9A9A;
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="logo">NovaTech</div>
+    <div class="container">
+        <h1>My To-Do List</h1>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+        <input type="text" id="taskInput"
+               placeholder="Enter a task">
 
+        <button onclick="addTask()">Add</button>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
+        <ul id="taskList"></ul>
+    </div>
 
-        <div class="hero-text">
-            <h1>Building Ideas Into Reality</h1>
+    <script>
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
-            <p>
-                We provide simple and innovative technology
-                solutions for modern businesses.
-            </p>
+        function displayTasks() {
+            let list = document.getElementById("taskList");
+            list.innerHTML = "";
 
-            <button>Explore Services</button>
-        </div>
+            tasks.forEach(function(task, index) {
+                let li = document.createElement("li");
 
-    </section>
+                let span = document.createElement("span");
+                span.textContent = task.name;
 
+                if (task.completed) {
+                    span.classList.add("completed");
+                }
 
-    <!-- Services Section -->
-    <section id="services" class="services">
+                span.onclick = function() {
+                    tasks[index].completed = !tasks[index].completed;
+                    saveTasks();
+                };
 
-        <h2>Our Services</h2>
+                let btn = document.createElement("button");
+                btn.textContent = "Delete";
+                btn.className = "delete";
 
-        <div class="service-grid">
+                btn.onclick = function() {
+                    tasks.splice(index, 1);
+                    saveTasks();
+                };
 
-            <div class="service-card">
-                <h3>Web Development</h3>
-                <p>
-                    We create responsive and user-friendly
-                    websites for businesses.
-                </p>
-            </div>
+                li.appendChild(span);
+                li.appendChild(btn);
+                list.appendChild(li);
+            });
+        }
 
-            <div class="service-card">
-                <h3>Mobile Apps</h3>
-                <p>
-                    We develop modern mobile applications
-                    for Android and iOS.
-                </p>
-            </div>
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let name = input.value.trim();
 
-            <div class="service-card">
-                <h3>Digital Marketing</h3>
-                <p>
-                    We help businesses grow their online
-                    presence through digital marketing.
-                </p>
-            </div>
+            if (name === "") {
+                alert("Please enter a task!");
+                return;
+            }
 
-            <div class="service-card">
-                <h3>Cloud Solutions</h3>
-                <p>
-                    We provide reliable and scalable
-                    cloud-based solutions.
-                </p>
-            </div>
+            tasks.push({
+                name: name,
+                completed: false
+            });
 
-        </div>
+            input.value = "";
+            saveTasks();
+        }
 
-    </section>
+        function saveTasks() {
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+            displayTasks();
+        }
 
-
-    <!-- About Section -->
-    <section id="about" class="about">
-
-        <h2>About Us</h2>
-
-        <p>
-            NovaTech Solutions is a technology company
-            focused on creating innovative and reliable
-            digital solutions for businesses.
-        </p>
-
-    </section>
-
-
-    <!-- Footer -->
-    <footer id="contact">
-
-        <h2>Contact Us</h2>
-
-        <p>Email: info@novatech.com</p>
-        <p>Phone: +91 98765 43210</p>
-        <p>Location: Kerala, India</p>
-
-        <p class="copyright">
-            © 2026 NovaTech Solutions. All Rights Reserved.
-        </p>
-
-    </footer>
+        displayTasks();
+    </script>
 
 </body>
 </html>
