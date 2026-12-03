@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return check()">
+
+<input id="n" placeholder="Name"><br>
+<input id="e" placeholder="Email"><br>
+<input id="p" type="password" placeholder="Password"><br>
+
+<button>Register</button>
+<p id="msg"></p>
+
+</form>
+
+<script>
+function check() {
+    let n = document.getElementById("n").value;
+    let e = document.getElementById("e").value;
+    let p = document.getElementById("p").value;
+
+    if(n == "" || e == "" || p == "")
+        msg.innerHTML = "Fill all fields";
+    else if(!e.includes("@") || !e.includes("."))
+        msg.innerHTML = "Invalid email";
+    else if(p.length < 6)
+        msg.innerHTML = "Password too short";
+    else
+        msg.innerHTML = "Registration Successful";
+
+    return false;
+}
+</script>
+
+</body>
+</html>

@@ -1,148 +1,154 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Image Gallery</title>
+    <title>To-Do List</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: linear-gradient(120deg, #fce4ec, #e1f5fe, #f3e5f5);
+            background-color: #FCE4EC;
             text-align: center;
-            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: #FFFFFF;
+            width: 350px;
+            margin: auto;
             padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px #D8BFD8;
         }
 
         h1 {
-            color: #76527a;
+            color: #9575CD;
         }
 
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            max-width: 900px;
-            margin: 30px auto;
-        }
-
-        .gallery img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 15px;
-            cursor: pointer;
-            transition: 0.4s;
-            box-shadow: 0 4px 10px #aaa;
-        }
-
-        .gallery img:hover {
-            transform: scale(1.08);
-            box-shadow: 0 8px 20px #888;
+        input {
+            padding: 10px;
+            width: 60%;
+            border: 1px solid #D1C4E9;
+            border-radius: 5px;
         }
 
         button {
-            background-color: #c5a3d6;
+            padding: 10px;
+            background-color: #B39DDB;
             color: white;
             border: none;
-            padding: 12px 20px;
-            margin: 10px;
-            border-radius: 10px;
+            border-radius: 5px;
             cursor: pointer;
-            font-size: 16px;
         }
 
-        button:hover {
-            background-color: #a77fbd;
+        ul {
+            padding: 0;
+            list-style: none;
         }
 
-        #slideshow {
-            display: none;
-            margin: 20px auto;
+        li {
+            background-color: #F3E5F5;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
         }
 
-        #slideshow img {
-            width: 80%;
-            max-width: 600px;
-            height: 350px;
-            object-fit: cover;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px #999;
+        li span {
+            flex: 1;
+            overflow-wrap: anywhere;
+            cursor: pointer;
         }
 
-        @media(max-width: 600px) {
-            .gallery {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .delete {
+            background-color: #EF9A9A;
         }
     </style>
 </head>
 
 <body>
 
-    <h1>My Image Gallery</h1>
-    <p>Click an image to start the slideshow</p>
+    <div class="container">
+        <h1>My To-Do List</h1>
 
-    <div class="gallery">
-        <img src="https://picsum.photos/id/1015/600/400" onclick="showSlide(0)">
-        <img src="https://picsum.photos/id/1018/600/400" onclick="showSlide(1)">
-        <img src="https://picsum.photos/id/1025/600/400" onclick="showSlide(2)">
-        <img src="https://picsum.photos/id/1035/600/400" onclick="showSlide(3)">
-        <img src="https://picsum.photos/id/1043/600/400" onclick="showSlide(4)">
-        <img src="https://picsum.photos/id/1050/600/400" onclick="showSlide(5)">
-    </div>
+        <input type="text" id="taskInput"
+               placeholder="Enter a task">
 
-    <div id="slideshow">
-        <h2>Slideshow</h2>
+        <button onclick="addTask()">Add</button>
 
-        <img id="slideImage" src="">
-
-        <br>
-
-        <button onclick="previous()">Previous</button>
-        <button onclick="next()">Next</button>
-        <button onclick="autoPlay()">Auto Play</button>
-        <button onclick="stopPlay()">Stop</button>
+        <ul id="taskList"></ul>
     </div>
 
     <script>
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
-        let images = [
-            "https://picsum.photos/id/1015/600/400",
-            "https://picsum.photos/id/1018/600/400",
-            "https://picsum.photos/id/1025/600/400",
-            "https://picsum.photos/id/1035/600/400",
-            "https://picsum.photos/id/1043/600/400",
-            "https://picsum.photos/id/1050/600/400"
-        ];
+        function displayTasks() {
+            let list = document.getElementById("taskList");
+            list.innerHTML = "";
 
-        let current = 0;
-        let timer;
+            tasks.forEach(function(task, index) {
+                let li = document.createElement("li");
 
-        function showSlide(index) {
-            current = index;
-            document.getElementById("slideshow").style.display = "block";
-            document.getElementById("slideImage").src = images[current];
+                let span = document.createElement("span");
+                span.textContent = task.name;
+
+                if (task.completed) {
+                    span.classList.add("completed");
+                }
+
+                span.onclick = function() {
+                    tasks[index].completed = !tasks[index].completed;
+                    saveTasks();
+                };
+
+                let btn = document.createElement("button");
+                btn.textContent = "Delete";
+                btn.className = "delete";
+
+                btn.onclick = function() {
+                    tasks.splice(index, 1);
+                    saveTasks();
+                };
+
+                li.appendChild(span);
+                li.appendChild(btn);
+                list.appendChild(li);
+            });
         }
 
-        function next() {
-            current = (current + 1) % images.length;
-            showSlide(current);
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let name = input.value.trim();
+
+            if (name === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            tasks.push({
+                name: name,
+                completed: false
+            });
+
+            input.value = "";
+            saveTasks();
         }
 
-        function previous() {
-            current = (current - 1 + images.length) % images.length;
-            showSlide(current);
+        function saveTasks() {
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+            displayTasks();
         }
 
-        function autoPlay() {
-            stopPlay();
-            timer = setInterval(next, 2000);
-        }
-
-        function stopPlay() {
-            clearInterval(timer);
-        }
-
+        displayTasks();
     </script>
 
 </body>
 </html>
+```

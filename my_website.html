@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Company</title>
+<style>
+body { margin:0; font-family:Arial; }
+
+header {
+    background:navy; color:white;3
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.hero { text-align:center; padding:20px; }
+
+.hero img { width:80%; height:150px; }
+
+.services {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px; padding:15px;
+}
+
+.box { background:lightblue; padding:20px; }
+
+footer {
+    background:navy; color:white;
+    text-align:center; padding:10px;
+}
+
+@media(max-width:600px) {
+    header { flex-direction:column; }
+    .services { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>ABC Company</h2>
+    <nav>Home | About | Services | Contact</nav>
+</header>
+
+<div class="hero">
+    <h1>Welcome to ABC Company</h1>
+    <img src="banner.jpg">
+    <p>We provide the best services.</p>
+</div>
+
+<h2 align="center">Our Services</h2>
+<div class="services">
+    <div class="box">Web Development</div>
+    <div class="box">App Development</div>
+    <div class="box">Marketing</div>
+</div>
+
+<footer>
+    Contact: abc@gmail.com
+</footer>
+
+</body>
+</html>
